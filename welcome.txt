@@ -1,0 +1,4 @@
+Bonjour et bienvenue dans ce jeu de résolution d'énigme.
+
+Vous vous réveillez dans une salle obscure. Vous vous sentez seul et surtout en insécurité. Vous sortez un briquet, ce qui vous permet toutefois d'y voir un peu plus clair.
+ENTREZ ls POUR VOIR LES OBJETS QUI VOUS ENTOURENT.
