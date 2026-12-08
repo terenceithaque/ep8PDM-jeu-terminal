@@ -1,1 +1,11 @@
 Un jeu de résolution d'énigmes écrit en Bash, qui nécessite de saisir des commandes dans le terminal afin de s'échapper d'une salle.
+
+
+#1. La porte
+La porte de la salle est fermée et nécessite une clef pour être ouverte. C'est cette clef qui fera l'objet des recherches du joueur.
+
+#2. L'armoire
+L'armoire est directement accessible, toutefois elle contient un coffre nécessitant un code pour être ouvert.
+
+#3. Le bureau
+De nombreuses feuilles y sont éparpillées, sans signification particulière. Toutefois, un tiroir entrouvert permet de distinguer une note.
