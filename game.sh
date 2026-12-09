@@ -10,11 +10,20 @@ do
     read -rp "($current_location)>" command
     # On retrouve le nom de la commande et ses paramètres
     read -r -a command_arguments <<< "$command"
-    command_name="${args[0]}"
-    command_parameters=("${args[@]:1}")
-    echo "Arguments de la commande : ${command_arguments}"
+    command_name="${command_arguments[0]}"
+    command_parameters=("${command_arguments[@]:1}")
     echo "Nom de la commande : $command_name"
     echo "Paramètres de la commande : ${command_parameters}"
 
-    $command
+    # Traitements à appliquer si la commande ls est saisie
+    if [[ "$command_name" == "ls" ]]; then
+
+        # Afficher les éléments en couleur selon le type de fichier
+        if (! "--color" in "$command_parameters"); then
+            command_parameters+=("--color") # Ajouter le paramètre --color s'il n'est pas présent
+        fi
+    fi
+
+    # On exécute la commande avec les paramètres corrects
+    "$command_name" "${command_parameters[@]}"
 done
