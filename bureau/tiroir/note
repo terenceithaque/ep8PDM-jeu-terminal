@@ -1,0 +1,5 @@
+Vous trouvez une note rangée dans un tiroir du bureau. Voici ce qui est écrit dessus :
+
+Le code du coffre rangé dans l'armoire est 0917.
+
+Indice : pour saisir le code du coffre, utilisez la commande sed et modifiez le fichier "coffre".
