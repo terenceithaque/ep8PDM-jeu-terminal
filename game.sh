@@ -12,7 +12,8 @@ do
     # On demande à l'utilisateur une commande à exécuter
     read -rp "($current_location)>" command
     # On retrouve le nom de la commande et ses paramètres
-    read -r -a command_arguments <<< "$command"
+    eval "command_arguments=($command)"
+    echo $command_arguments
     command_name="${command_arguments[0]}"
     command_parameters=("${command_arguments[@]:1}")
     echo "Nom de la commande : $command_name"
