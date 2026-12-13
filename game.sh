@@ -1,16 +1,22 @@
 #!/bin/bash
 
+# Charger les fichiers externes de fonctions
+source ./modules/game_functions.sh
+
+
 root_folder=$(pwd)
 echo "Dossier raciner : $root_folder"
 cat welcome.txt
 game_ended=false
 coffre_armoire_ouvert=false
 
-while (! $game_ended) 
+while (! $game_ended)
 do
     current_location=$(pwd | sed "s|$root_folder|salle|g")
     # On demande à l'utilisateur une commande à exécuter
     read -rp "($current_location)>" command
+
+    split_commands $command
     # On retrouve le nom de la commande et ses paramètres
     eval "command_arguments=($command)"
     command_name="${command_arguments[0]}"
@@ -23,6 +29,19 @@ do
         if (! "--color" in "$command_parameters"); then
             command_parameters+=("--color") # Ajouter le paramètre --color s'il n'est pas présent
         fi
+    # Traitements à appliquer si la commande cat est saisie
+    elif [[ "$command_name" == "cat" ]]; then
+        objet=${command_parameters[0]}
+        if [[ $objet == "coffre" ]]; then
+            if (! $coffre_armoire_ouvert); then
+                command_name="head"
+                commands_parameters=("-n 6 coffre")
+
+            else
+                command_name="tail"
+                command_parameters=("-n 1 coffre")
+           fi
+       fi
     fi
 
     # On exécute la commande avec les paramètres corrects
