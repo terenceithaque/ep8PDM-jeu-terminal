@@ -16,7 +16,8 @@ do
     # On demande à l'utilisateur une commande à exécuter
     read -rp "($current_location)>" command
 
-    split_commands $command
+    commands=$(split_commands "$command")
+    echo "Commandes séparées par des pipes : $commands"
     # On retrouve le nom de la commande et ses paramètres
     eval "command_arguments=($command)"
     command_name="${command_arguments[0]}"

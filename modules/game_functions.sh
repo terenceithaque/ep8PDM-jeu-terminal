@@ -5,5 +5,6 @@
 
 # Sépare les commandes de l'entrée utilisateur fournie avec des pipes ("|")
 split_commands(){
-    echo "Entrée de l'utilisateur : $1"
+    IFS="|" read -ra commands <<< $1
+    echo "${commands[@]}"
 }
