@@ -14,42 +14,51 @@ while (! $game_ended)
 do
     current_location=$(pwd | sed "s|$root_folder|salle|g")
     # On demande à l'utilisateur une commande à exécuter
-    read -rp "($current_location)>" command
+    read -rp "($current_location)>" user_input
 
-    split_commands "$command"
-    # On retrouve le nom de la commande et ses paramètres
-    eval "command_arguments=($command)"
-    command_name="${command_arguments[0]}"
-    command_parameters=("${command_arguments[@]:1}")
+    commands=$(split_commands "$user_input")
+    echo "Commandes séparées par des pipes : ${commands[@]}"
+    echo "Nombre de commandes : ${#commands[@]}"
+    echo "Première commande : ${commands[0]}"
 
-    # Traitements à appliquer si la commande ls est saisie
-    if [[ "$command_name" == "ls" ]]; then
+    for command in "$commands"; do
+        echo "Commande complète : $command"
+        # On retrouve le nom de la commande et ses paramètres
+        eval "command_arguments=($command)"
+        command_name="${command_arguments[0]}"
+        command_parameters=("${command_arguments[@]:1}")
+        echo "Nom de la commande à exécuter : $command_name"
+        echo "Arguments de la commande à exécuter : ${command_parameters[@]}"
 
-        # Afficher les éléments en couleur selon le type de fichier
-        if (! "--color" in "$command_parameters"); then
-            command_parameters+=("--color") # Ajouter le paramètre --color s'il n'est pas présent
+        # Traitements à appliquer si la commande ls est saisie
+        if [[ "$command_name" == "ls" ]]; then
+
+            # Afficher les éléments en couleur selon le type de fichier
+            if (! "--color" in "$command_parameters"); then
+                command_parameters+=("--color") # Ajouter le paramètre --color s'il n'est pas présent
+            fi
+        # Traitements à appliquer si la commande cat est saisie
+        elif [[ "$command_name" == "cat" ]]; then
+            objet=${command_parameters[0]}
+            if [[ $objet == "coffre" ]]; then
+                if (! $coffre_armoire_ouvert); then
+                    command_name="head"
+                    commands_parameters=("-n 6 coffre")
+
+                else
+                    command_name="tail"
+                    command_parameters=("-n 1 coffre")
+                fi
+            fi
         fi
-    # Traitements à appliquer si la commande cat est saisie
-    elif [[ "$command_name" == "cat" ]]; then
-        objet=${command_parameters[0]}
-        if [[ $objet == "coffre" ]]; then
-            if (! $coffre_armoire_ouvert); then
-                command_name="head"
-                commands_parameters=("-n 6 coffre")
 
-            else
-                command_name="tail"
-                command_parameters=("-n 1 coffre")
-           fi
-       fi
-    fi
+        # On exécute la commande avec les paramètres corrects
+        "$command_name" "${command_parameters[@]}"
 
-    # On exécute la commande avec les paramètres corrects
-    "$command_name" "${command_parameters[@]}"
-
-    if (! $coffre_armoire_ouvert); then
-        if [[ "$code_coffre" == "0917" ]]; then
-            $coffre_armoire_ouvert=true
+        if (! $coffre_armoire_ouvert); then
+            if [[ "$code_coffre" == "0917" ]]; then
+                $coffre_armoire_ouvert=true
+            fi
         fi
-    fi
+        done
 done
