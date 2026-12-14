@@ -16,12 +16,12 @@ do
     # On demande à l'utilisateur une commande à exécuter
     read -rp "($current_location)>" user_input
 
-    commands=$(split_commands "$user_input")
+    split_commands "$user_input" commands
     echo "Commandes séparées par des pipes : ${commands[@]}"
     echo "Nombre de commandes : ${#commands[@]}"
     echo "Première commande : ${commands[0]}"
 
-    for command in "$commands"; do
+    for command in "${commands[@]}"; do
         echo "Commande complète : $command"
         # On retrouve le nom de la commande et ses paramètres
         eval "command_arguments=($command)"

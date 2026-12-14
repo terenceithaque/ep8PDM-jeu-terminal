@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Charger les fichiers externes de fonctions
-source ./modules/game_functions.sh
+source ./modules/game_commands.sh
 
 
 root_folder=$(pwd)
@@ -21,7 +21,7 @@ do
     echo "Nombre de commandes : ${#commands[@]}"
     echo "Première commande : ${commands[0]}"
 
-    for command in "$commands"; do
+    for command in "${commands[@]}"; do
         echo "Commande complète : $command"
         # On retrouve le nom de la commande et ses paramètres
         eval "command_arguments=($command)"
