@@ -16,9 +16,9 @@ do
     # On demande à l'utilisateur une commande à exécuter
     read -rp "($current_location)>" user_input
 
-    commands=$(split_commands "$user_input")
+    split_commands "$user_input" commands
     echo "Commandes séparées par des pipes : ${commands[@]}"
-    echo "Nombre de commandes : ${#commands[@]}"
+    echo "Nombre de commandes : ${!commands[@]}"
     echo "Première commande : ${commands[0]}"
 
     for command in "${commands[@]}"; do
@@ -27,9 +27,11 @@ do
         eval "command_arguments=($command)"
         command_name="${command_arguments[0]}"
         command_parameters=("${command_arguments[@]:1}")
-        echo "Nom de la commande à exécuter : $command_name"
-        echo "Arguments de la commande à exécuter : ${command_parameters[@]}"
 
+        next_command=$(get_next_command "$command" commands)
+        echo "Commandes envoyées à get_next_command() : $commands"
+        echo -e "Prochaine commande : $next_command"
+        
         # Traitements à appliquer si la commande ls est saisie
         if [[ "$command_name" == "ls" ]]; then
 
@@ -53,8 +55,8 @@ do
         fi
 
         # On exécute la commande avec les paramètres corrects
-        "$command_name" "${command_parameters[@]}"
-
+        command_output=$("$command_name" "${command_parameters[@]}") # Sortie de la commande
+        echo $command_output
         if (! $coffre_armoire_ouvert); then
             if [[ "$code_coffre" == "0917" ]]; then
                 $coffre_armoire_ouvert=true
