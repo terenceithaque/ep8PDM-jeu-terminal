@@ -17,17 +17,30 @@ do
     read -rp "($current_location)>" user_input
 
     split_commands "$user_input" commands
+    declare -p commands
     echo "Commandes séparées par des pipes : ${commands[@]}"
     echo "Nombre de commandes : ${#commands[@]}"
     echo "Première commande : ${commands[0]}"
-
+    executed_commands=0
+    command_parameters=()
+    command_output=""
+    
     for command in "${commands[@]}"; do
+        echo "Commandes exécutées : $executed_commands"
         echo "Commande complète : $command"
         # On retrouve le nom de la commande et ses paramètres
         eval "command_arguments=($command)"
         command_name="${command_arguments[0]}"
         command_parameters=("${command_arguments[@]:1}")
 
+        # Si une commande a déjà été exécutée avant, on ajoute sa sortie aux paramètres
+        if (($executed_commands > 0)); then
+            command_parameters+=($command_output)
+        fi
+
+        declare -p $command_parameters
+       echo "Paramètres de la commande : $command_parameters"
+        
         next_command=$(get_next_command "$command" commands)
         echo "Commandes envoyées à get_next_command() : $commands"
         echo "Prochaine commande : $next_command"
@@ -56,11 +69,14 @@ do
 
         # On exécute la commande avec les paramètres corrects
         command_output=$("$command_name" "${command_parameters[@]}") # Sortie de la commande
+        echo "Sortie de la commande $command : $command_output"
         echo $command_output
         if (! $coffre_armoire_ouvert); then
             if [[ "$code_coffre" == "0917" ]]; then
                 $coffre_armoire_ouvert=true
             fi
         fi
+
+        ((executed_commands++))
         done
 done
