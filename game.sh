@@ -2,7 +2,7 @@
 
 # Charger les fichiers externes de fonctions
 source ./modules/game_commands.sh
-
+type get_next_command
 
 root_folder=$(pwd)
 echo "Dossier raciner : $root_folder"
@@ -17,6 +17,7 @@ do
     read -rp "($current_location)>" user_input
 
     split_commands "$user_input" commands
+    declare -p commands
     echo "Commandes séparées par des pipes : ${commands[@]}"
     echo "Nombre de commandes : ${#commands[@]}"
     echo "Première commande : ${commands[0]}"
@@ -30,7 +31,7 @@ do
 
         next_command=$(get_next_command "$command" commands)
         echo "Commandes envoyées à get_next_command() : $commands"
-        echo -e "Prochaine commande : $next_command"
+        echo "Prochaine commande : $next_command"
         
         # Traitements à appliquer si la commande ls est saisie
         if [[ "$command_name" == "ls" ]]; then
