@@ -4,8 +4,13 @@
 source ./modules/game_commands.sh
 type get_next_command
 
+mkdir tmp # Le dossier tmp est temporaire, ne contenant qu'un fichier output.txt pour les commandes entrées
+
 root_folder=$(pwd)
 echo "Dossier raciner : $root_folder"
+output_file="$root_folder/tmp/output.txt"
+echo "Fichier de sortie : $output_file"
+
 cat welcome.txt
 game_ended=false
 coffre_armoire_ouvert=false
@@ -24,7 +29,6 @@ do
     executed_commands=0
     command_parameters=()
     command_output=""
-    no_output_commands=("cd") # Commandes dont la sortie n'est pas récupérée
     
     for command in "${commands[@]}"; do
         echo "Commandes exécutées : $executed_commands"
@@ -72,7 +76,7 @@ do
         if [[ "$command_name" != "cd" ]]; then 
             command_output=$("$command_name" "${command_parameters[@]}") # Sortie de la commande
             echo "Sortie de la commande $command : $command_output"
-            echo $command_output
+            echo $command_output > $output_file
             if (! $coffre_armoire_ouvert); then
                 if [[ "$code_coffre" == "0917" ]]; then
                     $coffre_armoire_ouvert=true
@@ -85,3 +89,5 @@ do
         ((executed_commands++))
         done
 done
+
+rm -r tmp
