@@ -2,14 +2,11 @@
 
 # Charger les fichiers externes de fonctions
 source ./modules/game_commands.sh
-type get_next_command
 
 mkdir tmp # Le dossier tmp est temporaire, ne contenant qu'un fichier output.txt pour les commandes entrées
 
 root_folder=$(pwd)
-echo "Dossier raciner : $root_folder"
 output_file="$root_folder/tmp/output.txt"
-echo "Fichier de sortie : $output_file"
 
 cat welcome.txt
 game_ended=false
@@ -22,10 +19,7 @@ do
     read -rp "($current_location)>" user_input
 
     split_commands "$user_input" commands
-    declare -p commands
     echo "Commandes séparées par des pipes : ${commands[@]}"
-    echo "Nombre de commandes : ${#commands[@]}"
-    echo "Première commande : ${commands[0]}"
     executed_commands=0
     command_parameters=()
     command_output=""
@@ -40,7 +34,18 @@ do
 
         # Si une commande a déjà été exécutée avant, on ajoute sa sortie aux paramètres
         if (($executed_commands > 0)); then
-            command_parameters+=("$command_output")
+            original_command_parameters=("${command_parameters[@]}") # On récupère le tableau de paramètres original pour le modifier
+            declare -p original_command_parameters
+            command_parameters[0]="$output_file"
+            for param in "${original_command_parameters[@]}"; do
+                is_param_in_parameters=$(is_argument_in "$param" command_parameters)
+                echo "L'argument $param est dans les paramètres de la commande : $is_param_in_parameters"
+                if (! "$is_param_in_parameters"); then
+                    command_parameters+=("$param")
+                fi
+            done
+            
+            echo "Paramètres de la commande (avec sortie précédente) : $command_parameters"
         fi
 
        declare -p command_parameters
@@ -75,7 +80,7 @@ do
         # On exécute la commande avec les paramètres corrects
         if [[ "$command_name" != "cd" ]]; then 
             command_output=$("$command_name" "${command_parameters[@]}") # Sortie de la commande
-            echo "Sortie de la commande $command : $command_output"
+            echo $command_output
             echo $command_output > "$output_file"
             if (! $coffre_armoire_ouvert); then
                 if [[ "$code_coffre" == "0917" ]]; then

@@ -30,3 +30,20 @@ get_next_command(){
 
   fi
 }
+
+
+# Renvoie 1 si le premier argument est dans le tableau de paramètres donné (deuxième argument)
+is_argument_in() {
+    # $1 est l'argument à rechercher, $2 le tableau d'arguments à parcourir
+    local -n arg_to_find="$1"
+    local -n arguments="$2"
+    is_in=0
+    for arg in "${argument[@]}"; do
+        if [[ "$arg" == "$arg_to_find" ]]; then
+            is_in=1
+            break;
+
+       fi
+   done
+   echo $is_in
+}
