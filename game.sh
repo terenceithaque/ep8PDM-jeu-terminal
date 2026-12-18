@@ -35,7 +35,7 @@ do
 
         # Si une commande a déjà été exécutée avant, on ajoute sa sortie aux paramètres
         if (($executed_commands > 0)); then
-            command_parameters+=($command_output)
+            command_parameters+=("$command_output")
         fi
 
        declare -p command_parameters
@@ -68,15 +68,19 @@ do
         fi
 
         # On exécute la commande avec les paramètres corrects
-        command_output=$("$command_name" "${command_parameters[@]}") # Sortie de la commande
-        echo "Sortie de la commande $command : $command_output"
-        echo $command_output
-        if (! $coffre_armoire_ouvert); then
-            if [[ "$code_coffre" == "0917" ]]; then
-                $coffre_armoire_ouvert=true
+        if [[ "$command_name" != "cd" ]]; then 
+            command_output=$("$command_name" "${command_parameters[@]}") # Sortie de la commande
+            echo "Sortie de la commande $command : $command_output"
+            echo $command_output
+            if (! $coffre_armoire_ouvert); then
+                if [[ "$code_coffre" == "0917" ]]; then
+                    $coffre_armoire_ouvert=true
+                fi
             fi
-        fi
 
+        else
+            "$command_name" "$command_parameters"
+        fi
         ((executed_commands++))
         done
 done
