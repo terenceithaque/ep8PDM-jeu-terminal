@@ -11,13 +11,18 @@ output_file="$root_folder/tmp/output.txt"
 cat welcome.txt
 game_ended=false
 coffre_armoire_ouvert=false
+command_history=() # Historique des commandes saisies par l'utilisateur
 
 while (! $game_ended)
 do
     current_location=$(pwd | sed "s|$root_folder|salle|g")
     # On demande à l'utilisateur une commande à exécuter
     read -rp "($current_location)>" user_input
+    command_history+=("$user_input")
 
+    echo "Historique des commandes : ${command_history[@]}"
+    declare -p command_history
+    echo
     split_commands "$user_input" commands
     echo "Commandes séparées par des pipes : ${commands[@]}"
     executed_commands=0
@@ -36,17 +41,10 @@ do
         if (($executed_commands > 0)); then
             original_command_parameters=("${command_parameters[@]}") # On récupère le tableau de paramètres original pour le modifier
             declare -p original_command_parameters
-            command_parameters[0]="$output_file"
-            for param in "${original_command_parameters[@]}"; do
-                is_param_in_parameters=$(is_argument_in "$param" command_parameters)
-                echo "L'argument $param est dans les paramètres de la commande : $is_param_in_parameters"
-                if (! "$is_param_in_parameters"); then
-                    command_parameters+=("$param")
-                fi
-            done
+            command_parameters[1]="$output_file"
             
-            echo "Paramètres de la commande (avec sortie précédente) : $command_parameters"
         fi
+       echo "Paramètres de la commande (avec sortie précédente) : ${command_parameters[@]}"
 
        declare -p command_parameters
        echo "Paramètres de la commande : $command_parameters"
@@ -77,11 +75,12 @@ do
             fi
         fi
 
+        echo
         # On exécute la commande avec les paramètres corrects
         if [[ "$command_name" != "cd" ]]; then 
             command_output=$("$command_name" "${command_parameters[@]}") # Sortie de la commande
-            echo $command_output
-            echo $command_output > "$output_file"
+            echo "$command_output"
+            echo "$command_output" > "$output_file"
             if (! $coffre_armoire_ouvert); then
                 if [[ "$code_coffre" == "0917" ]]; then
                     $coffre_armoire_ouvert=true
