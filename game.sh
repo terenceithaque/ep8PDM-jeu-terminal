@@ -2,12 +2,16 @@
 
 # Charger les fichiers externes de fonctions
 source ./modules/game_commands.sh
+source ./modules/game_ls.sh
 
 mkdir tmp # Le dossier tmp est temporaire, ne contenant qu'un fichier output.txt pour les commandes entrées
 
 root_folder=$(pwd)
 input_file="$root_folder/tmp/input.txt"
 output_file="$root_folder/tmp/output.txt"
+
+# Fichiers cachés par la commande ls
+hidden_files=$(ls | grep ".sh\|.txt\|.git\|tmp\|modules")
 
 cat welcome.txt
 game_ended=false
@@ -47,11 +51,10 @@ do
         
         # Traitements à appliquer si la commande ls est saisie
         if [[ "$command_name" == "ls" ]]; then
-
             # Afficher les éléments en couleur selon le type de fichier
-            if (! "--color" in "$command_parameters"); then
-                command_parameters+=("--color") # Ajouter le paramètre --color s'il n'est pas présent
-            fi
+            current_folder=$(pwd)
+            $(game_ls "$current_folder")
+            
         # Traitements à appliquer si la commande cat est saisie
         elif [[ "$command_name" == "cat" ]]; then
             objet=${command_parameters[0]}
