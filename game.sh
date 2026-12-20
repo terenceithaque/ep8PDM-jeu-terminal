@@ -6,6 +6,7 @@ source ./modules/game_commands.sh
 mkdir tmp # Le dossier tmp est temporaire, ne contenant qu'un fichier output.txt pour les commandes entrées
 
 root_folder=$(pwd)
+input_file="$root_folder/tmp/input.txt"
 output_file="$root_folder/tmp/output.txt"
 
 cat welcome.txt
@@ -36,15 +37,6 @@ do
         eval "command_arguments=($command)"
         command_name="${command_arguments[0]}"
         command_parameters=("${command_arguments[@]:1}")
-
-        # Si une commande a déjà été exécutée avant, on ajoute sa sortie aux paramètres
-        if (($executed_commands > 0)); then
-            original_command_parameters=("${command_parameters[@]}") # On récupère le tableau de paramètres original pour le modifier
-            declare -p original_command_parameters
-            command_parameters[1]="$output_file"
-            
-        fi
-       echo "Paramètres de la commande (avec sortie précédente) : ${command_parameters[@]}"
 
        declare -p command_parameters
        echo "Paramètres de la commande : $command_parameters"
@@ -78,20 +70,27 @@ do
         echo
         # On exécute la commande avec les paramètres corrects
         if [[ "$command_name" != "cd" ]]; then 
-            command_output=$("$command_name" "${command_parameters[@]}") # Sortie de la commande
-            echo "$command_output"
-            echo "$command_output" > "$output_file"
-            if (! $coffre_armoire_ouvert); then
-                if [[ "$code_coffre" == "0917" ]]; then
-                    $coffre_armoire_ouvert=true
-                fi
-            fi
+            if (( executed_commands == 0 )); then
+                # C'est la première commande exécutée, on n'utilise pas une sortie précédente
+                "$command_name" "${command_parameters[@]}" > "$output_file" # On écrit la sortie de la commande dans output.txt
 
-        else
-            "$command_name" "$command_parameters"
-        fi
-        ((executed_commands++))
-        done
-done
+            else
+                # Ce n'est pas la première commande exécutée, on utilise la sortie précédente
+                "$command_name" "${command_parameters[@]}" \
+                    < "$input_file" > "$output_file" # On utilise la sortie de la commande précedente comme entrée (input.txt) et on écrit la sortie de la nouvelle commande
+                    # dans output.txt
+           fi
+           cat "$output_file"
+           mv "$output_file" "$input_file" # On enregistre la sortie actuelle pour la prochaine commande
+           
+       else
+            # Si la commande est cd, on l'exécute sans enregistrer de sortie
+            cd -- "${command_parameters[@]}"
+            > "$input_file" # On vide le fichier input.txt s'il existe, et on le crée vide sinon
+       fi 
+
+       ((executed_commands++))
+       done # Fin du parcours des commandes entrées
+done # Fin du jeu
 
 rm -r tmp
