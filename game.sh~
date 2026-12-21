@@ -53,7 +53,7 @@ do
         if [[ "$command_name" == "ls" ]]; then
             # Afficher les éléments en couleur selon le type de fichier
             current_folder=$(pwd)
-            $(game_ls $current_folder)
+            game_ls "$current_folder"
             
         # Traitements à appliquer si la commande cat est saisie
         elif [[ "$command_name" == "cat" ]]; then
@@ -83,7 +83,9 @@ do
                     < "$input_file" > "$output_file" # On utilise la sortie de la commande précedente comme entrée (input.txt) et on écrit la sortie de la nouvelle commande
                     # dans output.txt
            fi
-           cat "$output_file"
+
+           if [[ "$command_name" != "ls" ]]; then
+                cat "$output_file"
            mv "$output_file" "$input_file" # On enregistre la sortie actuelle pour la prochaine commande
            
        else

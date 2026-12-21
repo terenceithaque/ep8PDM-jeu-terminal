@@ -1,11 +1,3 @@
-README.md
-README.md~
-armoire
-bureau
-game.sh
-game.sh~
-modules
-porte
-tmp
-welcome.txt
-welcome.txt~
+tas_de_feuilles
+tas_de_feuilles~
+tiroir
