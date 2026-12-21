@@ -11,8 +11,6 @@ root_folder=$(pwd)
 input_file="$root_folder/tmp/input.txt"
 output_file="$root_folder/tmp/output.txt"
 
-# Fichiers cachés par la commande ls
-hidden_files=$(ls | grep ".sh\|.txt\|.git\|tmp\|modules")
 
 cat welcome.txt
 game_ended=false
@@ -21,6 +19,7 @@ command_history=() # Historique des commandes saisies par l'utilisateur
 
 while (! $game_ended)
 do
+
     current_location=$(pwd | sed "s|$root_folder|salle|g")
     # On demande à l'utilisateur une commande à exécuter
     read -rp "($current_location)>" user_input
@@ -64,6 +63,10 @@ do
                 cat_output=false
                 if (! $coffre_armoire_ouvert); then
                     print_file_part 3 6 "coffre"
+                    code_coffre=$(print_file_part 6 6 "coffre" | grep -E "^[^0-9]*([0-9][^0-9]*){1,4}$")
+                    if [[ "$code_coffre" == "0917" ]]; then
+                        coffre_armoire_ouvert=true
+                    fi
 
                 else
                     print_file_part 9 10 "coffre"
