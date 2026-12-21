@@ -3,6 +3,7 @@
 # Charger les fichiers externes de fonctions
 source ./modules/game_commands.sh
 source ./modules/game_ls.sh
+source ./modules/print_part.sh
 
 mkdir tmp # Le dossier tmp est temporaire, ne contenant qu'un fichier output.txt pour les commandes entrées
 
@@ -33,6 +34,7 @@ do
     executed_commands=0
     command_parameters=()
     command_output=""
+    cat_output=false # Si true, affiche le contenu du fichier output.txt en fin de commande, sinon n'affiche rien
     
     for command in "${commands[@]}"; do
         echo "Commandes exécutées : $executed_commands"
@@ -59,14 +61,15 @@ do
         elif [[ "$command_name" == "cat" ]]; then
             objet=${command_parameters[0]}
             if [[ $objet == "coffre" ]]; then
+                cat_output=false
                 if (! $coffre_armoire_ouvert); then
-                    command_name="head"
-                    commands_parameters=("-n 6 coffre")
+                    print_file_part 3 6 "coffre"
 
                 else
-                    command_name="tail"
-                    command_parameters=("-n 1 coffre")
+                    print_file_part 9 10 "coffre"
                 fi
+            else
+                cat_output=true
             fi
         fi
 
@@ -85,6 +88,10 @@ do
            fi
 
            if [[ "$command_name" != "ls" ]]; then
+                cat_output=false
+           fi
+
+           if ( $cat_output ); then
                 cat "$output_file"
            fi
            
