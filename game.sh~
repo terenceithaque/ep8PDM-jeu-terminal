@@ -7,7 +7,7 @@ source ./modules/print_part.sh
 source ./modules/script_commands.sh
 
 
-mkdir tmp # Le dossier tmp est temporaire, ne contenant qu'un fichier output.txt pour les commandes entrées
+test -d tmp || mkdir tmp # Le dossier tmp est temporaire, ne contenant qu'un fichier output.txt pour les commandes entrées
 
 root_folder=$(pwd)
 input_file="$root_folder/tmp/input.txt"
@@ -96,6 +96,10 @@ do
 
            if [[ "$command_name" != "ls" ]]; then
                 cat_output=false
+           fi
+
+           if ( is_script_command command_name ); then
+                cat_output=true
            fi
 
            if ( $cat_output ); then

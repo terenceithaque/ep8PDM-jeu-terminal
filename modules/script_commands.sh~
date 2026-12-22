@@ -4,6 +4,8 @@
 is_command_script(){
     # $1 est la commande dont on vérifie la forme
     if [[ $1 == *".sh"* ]]; then
-        echo 0
-    echo 1
+        return 0
+    else
+        return 1
+    fi
 }

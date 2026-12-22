@@ -98,6 +98,10 @@ do
                 cat_output=false
            fi
 
+           if ( is_command_script command_name ); then
+                cat_output=true
+           fi
+
            if ( $cat_output ); then
                 cat "$output_file"
            fi
