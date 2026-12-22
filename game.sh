@@ -4,8 +4,10 @@
 source ./modules/game_commands.sh
 source ./modules/game_ls.sh
 source ./modules/print_part.sh
+source ./modules/script_commands.sh
 
-mkdir tmp # Le dossier tmp est temporaire, ne contenant qu'un fichier output.txt pour les commandes entrées
+
+test -d tmp || mkdir tmp # Le dossier tmp est temporaire, ne contenant qu'un fichier output.txt pour les commandes entrées
 
 root_folder=$(pwd)
 input_file="$root_folder/tmp/input.txt"

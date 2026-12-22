@@ -4,6 +4,8 @@
 source ./modules/game_commands.sh
 source ./modules/game_ls.sh
 source ./modules/print_part.sh
+source ./modules/script_commands.sh
+
 
 mkdir tmp # Le dossier tmp est temporaire, ne contenant qu'un fichier output.txt pour les commandes entrées
 
@@ -64,7 +66,7 @@ do
                 if (! $coffre_armoire_ouvert); then
                     print_file_part 3 6 "coffre"
                     ligne_code_coffre=$(sed -n "6p" "coffre" | grep -E "^[^0-9]*([0-9][^0-9]*){1,4}$")
-                    code_coffre=${
+                    code_coffre=${ligne_code_coffre:16:20}
                     echo "Code extrait du coffre : $code_coffre"
                     if [[ "$code_coffre" == "0917" ]]; then
                         coffre_armoire_ouvert=true
