@@ -63,7 +63,9 @@ do
                 cat_output=false
                 if (! $coffre_armoire_ouvert); then
                     print_file_part 3 6 "coffre"
-                    code_coffre=$(print_file_part 6 6 "coffre" | grep -E "^[^0-9]*([0-9][^0-9]*){1,4}$")
+                    ligne_code_coffre=$(sed -n "6p" "coffre" | grep -E "^[^0-9]*([0-9][^0-9]*){1,4}$")
+                    code_coffre=${ligne_code_coffre:16:20}
+                    echo "Code extrait du coffre : $code_coffre"
                     if [[ "$code_coffre" == "0917" ]]; then
                         coffre_armoire_ouvert=true
                     fi
