@@ -8,6 +8,7 @@ source ./modules/script_commands.sh
 
 
 test -d tmp || mkdir tmp # Le dossier tmp est temporaire, ne contenant qu'un fichier output.txt pour les commandes entrées
+./create_structure.sh
 
 root_folder=$(pwd)
 input_file="$root_folder/tmp/input.txt"
