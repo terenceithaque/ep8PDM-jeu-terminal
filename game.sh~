@@ -6,7 +6,6 @@ source ./modules/game_ls.sh
 source ./modules/print_part.sh
 source ./modules/script_commands.sh
 
-
 test -d tmp || mkdir tmp # Le dossier tmp est temporaire, ne contenant qu'un fichier output.txt pour les commandes entrées
 #./create_structure.sh
 
@@ -95,12 +94,11 @@ do
                     # dans output.txt
            fi
 
-           if [[ "$command_name" != "ls" ]]; then
+           if [[ "$command_name" == "ls" ]] && ! is_command_script "$command_name"; then
                 cat_output=false
-           fi
-
-           if ( is_command_script command_name ); then
+           else
                 cat_output=true
+
            fi
 
            if ( $cat_output ); then
@@ -110,9 +108,11 @@ do
            mv "$output_file" "$input_file" # On enregistre la sortie actuelle pour la prochaine commande
            
        else
+            cat_output=false
             # Si la commande est cd, on l'exécute sans enregistrer de sortie
             cd -- "${command_parameters[@]}"
             > "$input_file" # On vide le fichier input.txt s'il existe, et on le crée vide sinon
+            cat description # On affiche le contenu du fichier description
        fi 
 
        ((executed_commands++))

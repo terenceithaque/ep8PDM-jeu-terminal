@@ -1,0 +1,7 @@
+#!/bin/bash
+
+# Change de dossier pour celui indiqué et affiche le contenu du fichier description
+change_directory(){
+    cd $1
+    
+}

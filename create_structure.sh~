@@ -8,7 +8,7 @@ test -d bureau || mkdir bureau
 test -d imprimante_3d || mkdir imprimante_3d
 
 
-# Crée la structure de fichiers 
+# Crée la structure de fichiers à l'intérieur du dossier armoire
 create_armoire_structure(){
 
 }
