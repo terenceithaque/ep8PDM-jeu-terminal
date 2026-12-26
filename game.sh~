@@ -94,7 +94,7 @@ do
                     # dans output.txt
            fi
 
-           if [[ "$command_name" == "ls" ]] && ! is_command_script "$command_name"; then
+           if [[ "$command_name" == "ls" ]]; then
                 cat_output=false
            else
                 cat_output=true
