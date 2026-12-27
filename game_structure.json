@@ -1,0 +1,20 @@
+{
+    "salle": {
+        "armoire": {
+            "coffre": "##FERME##\n Vous voyez un coffre verrouillé par un code à 4 chiffres. Peut-être qu'en fouillant le bureau, vous trouverez des informations relatives à son sujet.\n CODE DU COFFRE: ****\n ##OUVERT##\nVous avez réussi à ouvrir le coffre !",
+            "description": "Ceci est une armoire, vous parvenez à l'ouvrir sans difficulté. Plusieurs choses semblent être contenues à l'intérieur.\n ENTREZ ls POUR VOIR LE CONTENU DE L'ARMOIRE."
+        },
+        "bureau": {
+            "description": "Vous trouvez un bureau situé au centre de la pièce. Il y règne un bazar sans nom, mais un tiroir est entrouvert..."
+        },
+        "tas_de_feuilles": "Vous trouvez un tas de feuilles désordonnées sur le bureau. Elles ont des inscriptions toutes aussi mystérieuses et incompréhensibles les unes que les autres.",
+        "tiroir" : {
+            "note": "Vous trouvez une note rangée dans un tiroir du bureau. Voici ce qui est écrit dessus :\n\n Le code du coffre rangé dans l'armoire est 0917.\n Indice : pour saisir le code du coffre, utilisez la commande sed et modifiez le fichier 'coffre'."
+        },
+
+        "imprimante_3d": {
+            "description": "Cette imprimante 3D a enregistrée dans sa mémoire un modèle de clef qui semble correspondre à celle de la porte. Vous n'êtes pas sûr de comprendre comment elle fonctionne, mais\n peut-être qu'un script la mettra au travail."
+
+        }
+    }
+}
