@@ -24,7 +24,7 @@ do
 
     current_location=$(pwd | sed "s|$root_folder|salle|g")
     # On demande à l'utilisateur une commande à exécuter
-    read -rp "($current_location)>" user_input
+    read -e -r -p "($current_location)>" user_input
     command_history+=("$user_input")
 
     echo "Historique des commandes : ${command_history[@]}"
