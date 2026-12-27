@@ -2,15 +2,14 @@
 
 ## Ce script sert à créer la structure de fichiers interne au jeu
 
-# On crée les dossiers armoire, bureau, imprimante_3d
-test -d armoire || mkdir armoire
-test -d bureau || mkdir bureau
-test -d imprimante_3d || mkdir imprimante_3d
+folder_structure=$(jq ".salle" game_structure.json)
+folders=$(jq -r ".salle | keys[]" game_structure.json)
+declare -p folders
 
-
-# Crée la structure de fichiers à l'intérieur du dossier armoire
-create_armoire_structure(){
-
-}
-
-exit
+for folder in $folders; do
+    test -d "$folder" || mkdir "$folder"
+    FOLDER="$folder"
+    folder_content=$(jq -r --arg "$folder" ".salle[$folder]" game_structure.json)
+    echo "Contenu du dossier $folder:"
+    declare -p folder_content
+done

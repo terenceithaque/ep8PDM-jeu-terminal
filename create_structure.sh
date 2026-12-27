@@ -2,22 +2,13 @@
 
 ## Ce script sert à créer la structure de fichiers interne au jeu
 
-# On crée les dossiers armoire, bureau, imprimante_3d
-test -d armoire || mkdir armoire
-test -d bureau || mkdir bureau
-test -d imprimante_3d || mkdir imprimante_3d
+folder_structure=$(jq ".salle" game_structure.json)
+folders=$(jq -r ".salle | keys[]" game_structure.json)
+declare -p folders
 
-
-# Crée la structure de fichiers à l'intérieur du dossier armoire
-create_armoire_structure(){
-    welcome_file_text=$(cat << EOM
-        Bonjour et bienvenue dans ce jeu de résolution d'énigme.
-
-        Vous vous réveillez dans une salle obscure. Vous vous sentez seul et surtout en insécurité. Vous sortez un briquet, ce qui vous permet toutefois d'y voir un peu plus clair.
-        ENTREZ ls POUR VOIR LES OBJETS QUI VOUS ENTOURENT. 
-        EOM
-    )
-
-}
-
-exit
+for folder in $folders; do
+    test -d "$folder" || mkdir "$folder"
+    folder_content=$(jq -r --arg final_folder "$folder" ".salle[$final_folder]" game_structure.json)
+    echo "Contenu du dossier $folder:"
+    declare -p folder_content
+done
