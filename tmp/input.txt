@@ -1,11 +1,1 @@
-declare -- coffre_content=$'clef_1\nclef_2\nclef_3\nclef_4\nclef_5'
-clef_1
-declare -- file_content="Cette clef pourrait peut-être vous servir à ouvrir la porte. Vous pouvez la prendre avec vous en utilisant la commande mv."
-clef_2
-declare -- file_content="Cette clef pourrait peut-être vous servir à ouvrir la porte. Vous pouvez la prendre avec vous en utilisant la commande mv."
-clef_3
-declare -- file_content="Cette clef pourrait peut-être vous servir à ouvrir la porte. Vous pouvez la prendre avec vous en utilisant la commande mv."
-clef_4
-declare -- file_content="Cette clef pourrait peut-être vous servir à ouvrir la porte. Vous pouvez la prendre avec vous en utilisant la commande mv."
-clef_5
-declare -- file_content="Cette clef pourrait peut-être vous servir à ouvrir la porte. Vous pouvez la prendre avec vous en utilisant la commande mv."
+Cette clef pourrait peut-être vous servir à ouvrir la porte. Vous pouvez la prendre avec vous en utilisant la commande mv.

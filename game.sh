@@ -63,16 +63,6 @@ do
             objet=${command_parameters[0]}
             if [[ $objet == "coffre" ]]; then
                 cat_output=false
-                if (! $coffre_armoire_ouvert); then
-                    print_file_part 3 6 "coffre"
-                    ./ouvrir_coffre.sh
-                    if [[ "$code_coffre" == "0917" ]]; then
-                        coffre_armoire_ouvert=true
-                    fi
-
-                else
-                    print_file_part 9 10 "coffre"
-                fi
             else
                 cat_output=true
             fi

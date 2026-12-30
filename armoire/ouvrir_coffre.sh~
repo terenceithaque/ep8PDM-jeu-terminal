@@ -21,11 +21,21 @@ ouvrir_coffre(){
         echo "Vous n'arrivez pas à ouvrir le coffre car le code est incorrect"
 
     else
-        # On supprime le fichier coffre et on le remplace par un dossier
-        #rm coffre
+        # On crée le dossier coffre_ouvert
         mkdir coffre_ouvert
+        while IFS= read -r file; do
+            file_name=$(jq -r '.key' <<< "$file")
+            file_content=$(jq -r '.value' <<< "$file")
+            echo "Nom du fichier : $file_name"
+            echo "Contenu du fichier : $file_content"
+
+            echo "$file_content" > "coffre_ouvert/$file_name" # On écrit le fichier dans le dossier coffre_ouvert
+        done < <(jq -c '.coffre | to_entries[]' coffre_content.json)
+
+       echo "Vous avez réussi à ouvrir le coffre ! Déplacez-vous dans le dossier coffre_ouvert"
 
     fi
+
 }
 
-ouvrir_coffre()
+ouvrir_coffre
