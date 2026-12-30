@@ -5,14 +5,10 @@
 ouvrir_coffre(){
     ligne_code_coffre=$(sed -n "4p" "coffre" | grep -E "^[^0-9]*([0-9][^0-9]*){1,4}$") # Ligne du fichier où le code est renseigné
     code_coffre=${ligne_code_coffre:16:20} # On récupère le code à 4 chiffres
-    echo "Code récupéré : $code_coffre"
     coffre_content=$(jq ".coffre" coffre_content.json | jq -r "keys[]")
-    declare -p coffre_content
 
     for file in $coffre_content; do
-        echo "$file"
         file_content=$(jq -r ".coffre.$file" coffre_content.json)
-        declare -p file_content
     done
 
 
@@ -26,8 +22,6 @@ ouvrir_coffre(){
         while IFS= read -r file; do
             file_name=$(jq -r '.key' <<< "$file")
             file_content=$(jq -r '.value' <<< "$file")
-            echo "Nom du fichier : $file_name"
-            echo "Contenu du fichier : $file_content"
 
             echo "$file_content" > "coffre_ouvert/$file_name" # On écrit le fichier dans le dossier coffre_ouvert
         done < <(jq -c '.coffre | to_entries[]' coffre_content.json)
