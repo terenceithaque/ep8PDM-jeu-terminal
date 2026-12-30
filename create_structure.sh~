@@ -8,7 +8,6 @@ declare -p folders
 
 for folder in $folders; do
     test -d "$folder" || mkdir "$folder"
-    #echo "Contenu du dossier $folder: $folder_content"
     while IFS= read -r element; do
         echo "Élémént : $element"
         parent_element=$(jq -r 'to_entries[] | .key' game_structure.json)
@@ -20,12 +19,14 @@ for folder in $folders; do
 
         if [[ "$cle" == "type" ]]; then
             if [[ "$value" == '"folder"' ]]; then
-                echo "Chemin du dossier : $folder/$element"
-                mkdir "$folder/$parent_element"
+                echo "Chemin du dossier : $parent_element/$folder"
+                mkdir "$parent_element/$folder"
 
-            elif [[ "$value" == "file" ]]; then
+            elif [[ "$value" == '"file"' ]]; then
                 touch "$folder/$parent_element"
             fi
+        elif [[ "$cle" == "content" ]]; then
+            echo "La clé est content"
         fi
    done < <(jq -c --arg final_folder "$folder" '.salle[$final_folder] | to_entries[]' game_structure.json)
 
