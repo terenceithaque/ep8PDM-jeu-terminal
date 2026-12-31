@@ -26,31 +26,21 @@ do
     # On demande à l'utilisateur une commande à exécuter
     read -e -r -p "($current_location)>" user_input
     command_history+=("$user_input")
-
-    echo "Historique des commandes : ${command_history[@]}"
-    declare -p command_history
     echo
+    
     split_commands "$user_input" commands
-    echo "Commandes séparées par des pipes : ${commands[@]}"
     executed_commands=0
     command_parameters=()
     command_output=""
     cat_output=false # Si true, affiche le contenu du fichier output.txt en fin de commande, sinon n'affiche rien
     
     for command in "${commands[@]}"; do
-        echo "Commandes exécutées : $executed_commands"
-        echo "Commande complète : $command"
         # On retrouve le nom de la commande et ses paramètres
         eval "command_arguments=($command)"
         command_name="${command_arguments[0]}"
         command_parameters=("${command_arguments[@]:1}")
-
-       declare -p command_parameters
-       echo "Paramètres de la commande : $command_parameters"
         
         next_command=$(get_next_command "$command" commands)
-        echo "Commandes envoyées à get_next_command() : $commands"
-        echo "Prochaine commande : $next_command"
         
         # Traitements à appliquer si la commande ls est saisie
         if [[ "$command_name" == "ls" ]]; then
