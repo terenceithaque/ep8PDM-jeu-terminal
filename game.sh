@@ -16,7 +16,6 @@ output_file="$root_folder/tmp/output.txt"
 
 cat welcome.txt
 game_ended=false
-coffre_armoire_ouvert=false
 command_history=() # Historique des commandes saisies par l'utilisateur
 
 while (! $game_ended)
@@ -41,7 +40,8 @@ do
         command_parameters=("${command_arguments[@]:1}")
         
         next_command=$(get_next_command "$command" commands)
-        
+
+
         # Traitements à appliquer si la commande ls est saisie
         if [[ "$command_name" == "ls" ]]; then
             # Afficher les éléments en couleur selon le type de fichier
@@ -64,6 +64,14 @@ do
             if (( executed_commands == 0 )); then
                 # C'est la première commande exécutée, on n'utilise pas une sortie précédente
                 "$command_name" "${command_parameters[@]}" > "$output_file" # On écrit la sortie de la commande dans output.txt
+                exit_code=$?
+                if [[ "$command" == "./ouvrir_porte.sh" && "$exit_code" -eq "0" ]]; then
+                     cat "$output_file"
+                      game_ended=true
+                      exit 0
+                fi
+
+
 
             else
                 # Ce n'est pas la première commande exécutée, on utilise la sortie précédente
@@ -94,6 +102,7 @@ do
        fi 
 
        ((executed_commands++))
+       
        done # Fin du parcours des commandes entrées
 done # Fin du jeu
 
