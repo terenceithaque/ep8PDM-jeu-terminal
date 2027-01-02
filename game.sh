@@ -46,8 +46,12 @@ do
         if [[ "$command_name" == "ls" ]]; then
             # Afficher les éléments en couleur selon le type de fichier
             current_folder=$(pwd)
-            game_ls "$current_folder"
-            
+            # Si aucun dossier n'est fourni en paramètre, afficher le contenu du dossier courant
+            if [[ "${#command_parameters[@]}" == 0 ]]; then
+                game_ls "$current_folder"
+            else 
+                game_ls "${command_parameters[@]}"
+            fi
         # Traitements à appliquer si la commande cat est saisie
         elif [[ "$command_name" == "cat" ]]; then
             objet=${command_parameters[0]}

@@ -46,8 +46,12 @@ do
         if [[ "$command_name" == "ls" ]]; then
             # Afficher les éléments en couleur selon le type de fichier
             current_folder=$(pwd)
-            game_ls "$current_folder"
-            
+            # Si aucun dossier n'est fourni en paramètre, afficher le contenu du dossier courant
+            if [[ "${#command_parameters[@]}" == 0 ]]; then
+                game_ls "$current_folder"
+            else 
+                game_ls "${command_parameters[@}"
+            fi
         # Traitements à appliquer si la commande cat est saisie
         elif [[ "$command_name" == "cat" ]]; then
             objet=${command_parameters[0]}
@@ -66,6 +70,7 @@ do
                 "$command_name" "${command_parameters[@]}" > "$output_file" # On écrit la sortie de la commande dans output.txt
                 exit_code=$?
                 if [[ "$command" == "./ouvrir_porte.sh" && "$exit_code" -eq "0" ]]; then
+                     cat "$output_file"
                       game_ended=true
                       exit 0
                 fi
