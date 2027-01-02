@@ -18,10 +18,21 @@ cat welcome.txt
 game_ended=false
 command_history=() # Historique des commandes saisies par l'utilisateur
 
+# La fonction quit_game quitte le jeu en supprimant le dossier tmp
+# Le seul argument qu'elle accepte est un code de sortie éventuel (par exemple, 0 ou 1)
+quit_game() {
+    rm -r tmp
+    exit $1
+}
+
 while (! $game_ended)
 do
 
     current_location=$(pwd | sed "s|$root_folder|salle|g")
+
+    # Si la touche Ctrl + C est activé par l'utilisateur, on quitte le jeu
+    trap 'quit_game 0' EXIT
+    
     # On demande à l'utilisateur une commande à exécuter
     read -e -r -p "($current_location)>" user_input
     command_history+=("$user_input")
@@ -72,7 +83,7 @@ do
                 if [[ "$command" == "./ouvrir_porte.sh" && "$exit_code" -eq "0" ]]; then
                      cat "$output_file"
                       game_ended=true
-                      exit 0
+                      quit_game 0
                 fi
 
 
